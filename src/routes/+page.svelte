@@ -109,18 +109,17 @@
 			</nav>
 
 			<div class="flex items-center gap-3">
-				<button onclick={toggleTheme} aria-label="Alternar tema" class="p-2 rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-zinc-900/80 hover:border-[#FF2D20]/50 transition-all cursor-pointer">
+				<a href="#contato" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FF2D20] hover:bg-red-600 text-white font-semibold text-sm shadow-lg shadow-[#FF2D20]/20 transition-all cursor-pointer">
+					<span>Iniciar Projeto</span>
+					<ArrowUpRight class="w-4 h-4" />
+				</a>
+                <button onclick={toggleTheme} aria-label="Alternar tema" class="p-2 rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-zinc-900/80 hover:border-[#FF2D20]/50 transition-all cursor-pointer">
 					{#if isDark}
 						<Sun class="w-4 h-4 text-amber-400" />
 					{:else}
 						<Moon class="w-4 h-4 text-zinc-700" />
 					{/if}
 				</button>
-
-				<a href="#contato" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FF2D20] hover:bg-red-600 text-white font-semibold text-sm shadow-lg shadow-[#FF2D20]/20 transition-all cursor-pointer">
-					<span>Iniciar Projeto</span>
-					<ArrowUpRight class="w-4 h-4" />
-				</a>
 			</div>
 		</div>
 	</header>
