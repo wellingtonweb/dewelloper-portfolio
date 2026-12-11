@@ -18,8 +18,17 @@
 	let tipo = $state('Sistema Web Full Stack');
 	let mensagem = $state('');
 
-	// Dados dos 3 Projetos
+	// Dados dos 4 Projetos
 	const projetos = [
+        {
+			titulo: 'Portifólio DeWelloper',
+			categoria: 'Landing Page',
+			descricao: 'Landing Page pessoal e comercial desenvolvida para apresentação de serviços e captação de novos clientes com carregamento ultrarrápido e SEO otimizado.',
+			arquitetura: 'Frontend responsivo em Svelte oferecendo uma excelente experiência ao usuário.',
+			tags: ['Laravel', 'Svelte', 'Tailwind CSS'],
+			icone: Globe,
+			corIcone: 'bg-[#FF2D20]/10 border-[#FF2D20]/20 text-[#FF2D20]'
+		},
 		{
 			titulo: 'Site Windx',
 			categoria: 'Web Institucional',
@@ -206,7 +215,7 @@
 				</p>
 			</div>
 
-			<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+			<div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
 				{#each projetos as projeto}
 					{@const Icone = projeto.icone}
 					<article class="group relative rounded-2xl border border-zinc-200 dark:border-white/10 bg-white/70 dark:bg-zinc-900/40 hover:bg-white dark:hover:bg-zinc-900/80 hover:border-[#FF2D20]/50 p-7 shadow-sm hover:shadow-xl hover:shadow-[#FF2D20]/5 backdrop-blur-sm transition-all flex flex-col justify-between">
