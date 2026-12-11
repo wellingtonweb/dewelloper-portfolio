@@ -65,11 +65,49 @@
 		{ titulo: 'Deploy & DevOps', descricao: 'Ambientes containerizados com Docker, servidores Linux/Nginx configurados e pipelines automatizados.', icone: Container, cor: 'text-amber-500' }
 	];
 
+		// Textos originais das 3 linhas de specialties
+	const specialties = [
+		'"Portais Corporativos de Alta Conversão",',
+		'"Centrais do Assinante & Gateways de Pagamento",',
+		'"Autoatendimento Inteligente & Integrações API"'
+	];
+
+	// Estado reativo que guarda o texto digitado de cada linha
+	let typedLines = $state(['', '', '']);
+	let activeLine = $state(0);
+
 	onMount(() => {
+		// Mantém sua lógica atual de tema
 		const savedTheme = localStorage.getItem('theme');
 		isDark = savedTheme !== 'light';
 		document.documentElement.classList.toggle('dark', isDark);
+
+		// Efeito Typewriter sequencial nas 3 linhas
+		let lineIdx = 0;
+		let charIdx = 0;
+
+		const timer = setInterval(() => {
+			if (lineIdx >= specialties.length) {
+				activeLine = -1; // Finalizou todas as linhas
+				clearInterval(timer);
+				return;
+			}
+
+			activeLine = lineIdx;
+			const currentFullText = specialties[lineIdx];
+
+			if (charIdx < currentFullText.length) {
+				typedLines[lineIdx] += currentFullText[charIdx];
+				charIdx++;
+			} else {
+				lineIdx++;
+				charIdx = 0;
+			}
+		}, 40); // 35 - Velocidade em ms por caractere (menor = mais rápido)
+
+		return () => clearInterval(timer);
 	});
+
 
 	function toggleTheme() {
 		isDark = !isDark;
@@ -134,7 +172,7 @@
 	</header>
 
 	<!-- Hero Section -->
-	<section class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden bg-grid">
+	<section class="relative pt-22 pb-20 md:pt-28 md:pb-32 overflow-hidden bg-grid">
 		<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[420px] bg-gradient-to-b from-[#FF2D20]/15 via-rose-500/5 to-transparent blur-3xl pointer-events-none"></div>
 
 		<div class="relative max-w-6xl mx-auto px-4 sm:px-6">
@@ -147,18 +185,18 @@
 					Full Stack Developer • Laravel & React
 				</div>
 
-				<h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.1] mb-6">
+				<h1 class="text-3xl sm:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.1] mb-6">
 					Sistemas web escaláveis e interfaces modernas com
 					<span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D20] via-rose-500 to-cyan-500">
 						código limpo.
 					</span>
 				</h1>
 
-				<p class="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed mb-10 max-w-2xl">
+				<p class="text-md sm:text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6 md:mb-10 max-w-2xl">
 					Desenvolvemos aplicações completas de ponta a ponta — unindo a robustez do <span class="text-[#FF2D20] font-semibold">Laravel</span> à reatividade dos melhores frameworks conhecidos.
 				</p>
 
-				<div class="flex flex-wrap items-center gap-4">
+				<div class="flex md:flex-wrap items-center gap-4">
 					<a href="#projetos" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-semibold hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all cursor-pointer">
 						<Layers class="w-4 h-4" />
 						<span>Explorar Projetos</span>
@@ -171,7 +209,7 @@
 			</div>
 
 			<!-- Terminal Snippet -->
-			<div class="mt-16 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-900 dark:bg-zinc-900/80 backdrop-blur-md overflow-hidden shadow-2xl max-w-3xl">
+			<div class="mt-6 md:mt-10 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-900 dark:bg-zinc-900/80 backdrop-blur-md overflow-hidden shadow-2xl max-w-3xl">
 				<div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-zinc-950">
 					<div class="flex items-center gap-2">
 						<span class="w-3 h-3 rounded-full bg-[#FF2D20]"></span>
@@ -189,15 +227,8 @@
 						{/if}
 					</button>
 				</div>
-				<pre class="p-5 font-mono text-xs sm:text-sm text-zinc-300 overflow-x-auto leading-relaxed"><code>{@html `{
-  <span class="text-[#FF2D20]">"brand"</span>: <span class="text-amber-300">"DeWelloper"</span>,
-  <span class="text-[#FF2D20]">"core_stack"</span>: [<span class="text-rose-400">"Laravel"</span>, <span class="text-cyan-400">"React"</span>, <span class="text-amber-300">"Tailwind CSS"</span>, <span class="text-amber-300">"MySQL / Redis"</span>],
-  <span class="text-[#FF2D20]">"specialties"</span>: [
-    <span class="text-amber-300">"Portais Corporativos de Alta Conversão"</span>,
-    <span class="text-amber-300">"Centrais do Assinante & Gateways de Pagamento"</span>,
-    <span class="text-amber-300">"Autoatendimento Inteligente & Integrações API"</span>
-  ]
-}`}</code></pre>
+				<pre class="p-5 font-mono text-xs sm:text-sm text-zinc-300 overflow-x-auto leading-relaxed"><code>{'{'}{'\n'}  <span class="text-[#FF2D20]">"brand"</span>: <span class="text-amber-300">"DeWelloper"</span>,{'\n'}  <span class="text-[#FF2D20]">"core_stack"</span>: [<span class="text-rose-400">"Laravel"</span>, <span class="text-cyan-400">"React"</span>, <span class="text-amber-300">"Tailwind CSS"</span>, <span class="text-amber-300">"MySQL / Redis"</span>],{'\n'}  <span class="text-[#FF2D20]">"specialties"</span>: [{'\n'}{#each typedLines as line, i}    <span class="text-amber-300">{line}</span>{#if activeLine === i || (activeLine === -1 && i === typedLines.length - 1)}<span class="inline-block w-2 h-4 ml-0.5 align-middle bg-[#FF2D20] animate-pulse"></span>{/if}{'\n'}{/each}  ]{'\n'}{'}'}</code></pre>
+
 			</div>
 		</div>
 	</section>
