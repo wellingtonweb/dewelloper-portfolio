@@ -227,7 +227,7 @@
 						{/if}
 					</button>
 				</div>
-				<pre class="p-5 font-mono text-xs sm:text-sm text-zinc-300 overflow-x-auto leading-relaxed"><code>{'{'}{'\n'}  <span class="text-[#FF2D20]">"brand"</span>: <span class="text-amber-300">"DeWelloper"</span>,{'\n'}  <span class="text-[#FF2D20]">"core_stack"</span>: [<span class="text-rose-400">"Laravel"</span>, <span class="text-cyan-400">"React"</span>, <span class="text-amber-300">"Tailwind CSS"</span>, <span class="text-amber-300">"MySQL / Redis"</span>],{'\n'}  <span class="text-[#FF2D20]">"specialties"</span>: [{'\n'}{#each typedLines as line, i}    <span class="text-amber-300">{line}</span>{#if activeLine === i || (activeLine === -1 && i === typedLines.length - 1)}<span class="inline-block w-2 h-4 ml-0.5 align-middle bg-[#FF2D20] animate-pulse"></span>{/if}{'\n'}{/each}  ]{'\n'}{'}'}</code></pre>
+				<pre class="p-5 font-mono text-xs sm:text-sm text-zinc-300 overflow-x-auto leading-relaxed"><code>{'{'}{'\n'}  <span class="text-[#FF2D20]">"brand"</span>: <span class="text-amber-300">"DeWelloper"</span>,{'\n'}  <span class="text-[#FF2D20]">"core_stack"</span>: [<span class="text-rose-400">"Laravel"</span>, <span class="text-cyan-400">"React"</span>, <span class="text-amber-300">"Tailwind CSS"</span>, <span class="text-amber-300">"MySQL / Redis"</span>],{'\n'}  <span class="text-[#FF2D20]">"specialties"</span>: [{'\n'}{#each typedLines as line, i}    <span class="text-amber-300">{line}</span>{#if activeLine === i || (activeLine === -1 && i === typedLines.length - 1)}<span class="inline-block w-0.5 h-5 ml-0.5 align-middle bg-[#FF2D20] animate-pulse"></span>{/if}{'\n'}{/each}  ]{'\n'}{'}'}</code></pre>
 
 			</div>
 		</div>
