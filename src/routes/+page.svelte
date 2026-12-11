@@ -145,9 +145,10 @@
 	<!-- Navbar -->
 	<header class="fixed top-0 inset-x-0 z-40 border-b border-zinc-200/80 dark:border-white/10 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md">
 		<div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-			<a href="#" class="flex items-center gap-2 font-mono text-lg font-semibold text-zinc-900 dark:text-white">
-				<span class="text-[#FF2D20]">&lt;</span>DeWelloper<span class="text-[#FF2D20]">/&gt;</span>
-			</a>
+			<a href="#" class="group flex items-center gap-2 font-mono text-lg font-semibold">
+                <span class="text-[#FF2D20]">&lt;</span><span class="shine-text">DeWelloper</span><span class="text-[#FF2D20]">/&gt;</span>
+            </a>
+
 
 			<nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-600 dark:text-zinc-400">
 				<a href="#projetos" class="hover:text-[#FF2D20] dark:hover:text-white transition-colors">Projetos</a>
@@ -418,5 +419,44 @@
 			linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
 			linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 	}
+
+    .shine-text {
+	background: linear-gradient(
+		110deg,
+		#18181b 35%,
+		#FF2D20 50%,
+		#18181b 65%
+	);
+	background-size: 250% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	animation: shine 3.5s linear infinite;
+}
+
+:global(.dark) .shine-text {
+	background: linear-gradient(
+		110deg,
+		#ffffff 35%,
+		#ff857d 48%,
+		#ffffff 50%,
+		#ff857d 52%,
+		#ffffff 65%
+	);
+	background-size: 250% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+@keyframes shine {
+	0% {
+		background-position: 200% center;
+	}
+	100% {
+		background-position: -200% center;
+	}
+}
+
 </style>
 
