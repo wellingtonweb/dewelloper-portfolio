@@ -155,7 +155,7 @@
 				</h1>
 
 				<p class="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed mb-10 max-w-2xl">
-					Na <strong class="text-zinc-900 dark:text-zinc-200">DeWelloper</strong>, projeto e construo aplicações completas de ponta a ponta — unindo a robustez do <span class="text-[#FF2D20] font-semibold">Laravel</span> à reatividade do <span class="text-cyan-600 dark:text-cyan-400 font-semibold">React</span>.
+					Desenvolvemos aplicações completas de ponta a ponta — unindo a robustez do <span class="text-[#FF2D20] font-semibold">Laravel</span> à reatividade dos melhores frameworks conhecidos.
 				</p>
 
 				<div class="flex flex-wrap items-center gap-4">
@@ -246,7 +246,7 @@
 								{/each}
 							</div>
 							<button onclick={() => (projetoSelecionado = projeto)} class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FF2D20] hover:text-red-600 cursor-pointer">
-								<span>Ver detalhes da arquitetura</span>
+								<span>Detalhes da arquitetura</span>
 								<ArrowRight class="w-4 h-4" />
 							</button>
 						</div>
@@ -339,7 +339,7 @@
 						<path d="M9 18c-4.51 2-5-2-7-2" />
 					</svg>
 				</a>
-				<a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-[#FF2D20] transition-colors">
+				<a href="linkedin.com/in/wellingtondiasferreira" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-[#FF2D20] transition-colors">
 					<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 						<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
 						<rect width="4" height="12" x="2" y="9" />
