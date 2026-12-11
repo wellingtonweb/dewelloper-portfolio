@@ -329,7 +329,7 @@
 	<!-- Footer -->
 	<footer class="border-t border-zinc-200/80 dark:border-white/10 py-10">
 		<div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-			<div class="font-mono text-sm text-zinc-600 dark:text-zinc-400">
+			<div class="font-mono text-xs text-zinc-600 dark:text-zinc-400">
 				<span class="text-[#FF2D20]">&lt;</span>DeWelloper<span class="text-[#FF2D20]">/&gt;</span> © 2026. Todos os direitos reservados.
 			</div>
 			<div class="flex items-center gap-5 text-zinc-600 dark:text-zinc-400">
